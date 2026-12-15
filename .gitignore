@@ -2,6 +2,7 @@ node_modules/
 .astro/
 dist/
 webdist/
+.bin/
 *.tgz
 .env
 .env.*

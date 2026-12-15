@@ -1,0 +1,22 @@
+{
+  "name": "@peterszarvas94/docs",
+  "version": "0.1.0",
+  "description": "A compact Starlight theme with section links and live examples.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peterszarvas94/docs.git",
+    "directory": "preset"
+  },
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.js",
+    "./SiteTitle.astro": "./src/SiteTitle.astro",
+    "./LiveExample.astro": "./src/LiveExample.astro",
+    "./theme.css": "./src/theme.css"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1"
+  }
+}

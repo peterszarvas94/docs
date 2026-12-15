@@ -1,0 +1,7 @@
+**/.git
+**/.env*
+**/.astro
+**/.bin
+**/node_modules
+**/dist
+**/webdist

@@ -1,0 +1,58 @@
+---
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components'
+
+interface Props {
+  client: string
+  server?: { source: string; region: string }
+  preview?: 'inline' | 'isolated' | false
+  title?: string
+  wide?: boolean
+}
+
+const { client, server, preview = 'inline', title = 'Example preview', wide } = Astro.props
+if (!client.trim()) throw new Error('Empty example client')
+
+function handler({ source, region }: NonNullable<Props['server']>) {
+  const lines = source.split(/\r?\n/)
+  const start = lines.indexOf(`// region ${region}`)
+  const end = lines.indexOf('// endregion', start + 1)
+  const code = lines.slice(start + 1, end)
+  if (start < 0 || end < 0 || !code.join('').trim() ||
+      lines.lastIndexOf(`// region ${region}`) !== start ||
+      code.some((line) => line.startsWith('// region '))) {
+    throw new Error(`Missing, ambiguous or incomplete Go region: ${region}`)
+  }
+  return code.join('\n').trim()
+}
+---
+
+<div class:list={['docs-example', { 'docs-wide': wide }]}>
+  <Tabs>
+    {preview && (
+      <TabItem label="Preview">
+        <div class="not-content" data-pagefind-ignore>
+          {preview === 'isolated'
+            ? <iframe title={title} srcdoc={client}></iframe>
+            : <Fragment set:html={client} />}
+        </div>
+      </TabItem>
+    )}
+    <TabItem label="Client">
+      <Code code={client} lang="html" />
+    </TabItem>
+    {server && (
+      <TabItem label="Go">
+        <Code code={handler(server)} lang="go" />
+      </TabItem>
+    )}
+  </Tabs>
+</div>
+
+<style>
+  iframe {
+    display: block;
+    width: 100%;
+    height: 24rem;
+    border: 0;
+  }
+</style>
