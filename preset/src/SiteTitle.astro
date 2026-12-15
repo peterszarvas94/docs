@@ -1,0 +1,30 @@
+---
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro'
+import type { StarlightRouteData } from '@astrojs/starlight/route-data'
+
+type Entry = StarlightRouteData['sidebar'][number]
+type Link = Extract<Entry, { type: 'link' }>
+
+function links(entry: Entry): Link[] {
+  return entry.type === 'link' ? [entry] : entry.entries.flatMap(links)
+}
+
+const { sidebar } = Astro.locals.starlightRoute
+const sections = sidebar.filter((entry) => entry.type === 'group')
+---
+
+<SiteTitle />
+{sections.length > 0 && (
+  <nav class="docs-sections print:hidden" aria-label="Sections">
+    {sections.map((section) => {
+      const pages = links(section)
+      const first = pages[0]
+      const current = pages.find((page) => page.isCurrent)
+      return first && (
+        <a href={first.href} aria-current={current && (current === first ? 'page' : 'true')}>
+          {section.label}
+        </a>
+      )
+    })}
+  </nav>
+)}

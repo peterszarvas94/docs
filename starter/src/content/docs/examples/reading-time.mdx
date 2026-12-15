@@ -1,0 +1,22 @@
+---
+title: Reading time calculator
+description: Submit a passage to the Estimate API from a browser form.
+sidebar:
+  label: Reading time
+tableOfContents: false
+---
+
+import LiveExample from '@peterszarvas94/docs/LiveExample.astro'
+import { passage } from '../../../examples/passage'
+
+{passage.preview
+  ? <p>Edit the passage and choose <strong>Calculate</strong> to estimate how long it takes to read.</p>
+  : <p>This form needs the Go server. Run <code>make docs</code> locally to try it.</p>}
+
+<LiveExample {...passage} wide />
+
+## How it works
+
+The form sends plain text to the [Estimate API](/reference/estimate/) without reloading the page. Go splits the passage on whitespace, then divides the word count by 200 and converts minutes to seconds.
+
+For example, a 150-word passage takes **45 seconds** to read.

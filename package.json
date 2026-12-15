@@ -1,0 +1,9 @@
+{
+  "name": "docs-workspace",
+  "private": true,
+  "workspaces": ["preset", "starter"],
+  "scripts": {
+    "new": "bash scripts/new.sh",
+    "build": "npm run build -w starter"
+  }
+}
