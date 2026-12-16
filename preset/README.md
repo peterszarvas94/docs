@@ -31,7 +31,9 @@ Set the accent in the site’s stylesheet. Choose colors that contrast with the 
 }
 ```
 
-Pages use a 46rem reading column. For a table or demo, add `class="docs-wide"` to a wrapper in MDX or pass `wide` to `LiveExample` to expand the page to 60rem. Set `tableOfContents: false` in frontmatter to free the right column.
+Pages use a 43rem reading column. For a table or demo, add `class="docs-wide"` to a wrapper in MDX or pass `wide` to `LiveExample` to expand the page to 60rem. Set `tableOfContents: false` in frontmatter to free the right column.
+
+Code and small section labels (`.docs-label`) use the bundled OpenMono font under the [SIL Open Font License](src/fonts/OFL.txt).
 
 ## Show a working example
 

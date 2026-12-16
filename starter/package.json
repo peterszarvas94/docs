@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",
-    "@peterszarvas94/docs": "0.1.0",
+    "@peterszarvas94/docs": "0.1.1",
     "astro": "7.5.1"
   },
   "devDependencies": {
