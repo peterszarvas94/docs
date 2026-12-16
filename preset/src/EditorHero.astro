@@ -1,0 +1,109 @@
+---
+import Hero from '@astrojs/starlight/components/Hero.astro'
+---
+
+<div class="showcase">
+  <Hero />
+  <div data-pagefind-ignore>
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Let Starlight supply mobile navigation on full-width editor homepages. */
+  @media (min-width: 50rem) {
+    :global(html[data-has-sidebar]:has(.showcase)) {
+      --sl-content-inline-start: 0rem;
+    }
+
+    :global(html:has(.showcase) .sidebar) {
+      display: none;
+    }
+  }
+
+  :global(.sl-container:has(> .showcase)) {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+  }
+
+  .showcase + :global(.sl-markdown-content) {
+    margin-block-start: 0;
+  }
+
+  :global(.install) {
+    margin-block-end: 3rem;
+  }
+
+  :global(.install .docs-label) {
+    color: var(--sl-color-accent);
+  }
+
+  :global(.install .expressive-code pre) {
+    padding-inline-end: 2rem;
+  }
+
+  .showcase {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: clamp(1.25rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 62rem) {
+    :global(.sl-container:has(> .showcase)) {
+      max-inline-size: 72rem;
+    }
+
+    .showcase + :global(.sl-markdown-content .card-grid) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 2.5rem;
+    }
+
+    .showcase {
+      grid-template-columns: 0.95fr minmax(0, 1.05fr);
+      gap: 4%;
+    }
+  }
+
+  .showcase :global(.hero) {
+    grid-template-columns: 100%;
+    padding: 0;
+  }
+
+  .showcase :global(.stack) {
+    text-align: start;
+    gap: 1.5rem;
+  }
+
+  .showcase :global(.copy) {
+    align-items: start;
+  }
+
+  .showcase :global(h1) {
+    font-size: clamp(2.5rem, 1.5rem + 2.75vw, 3.875rem);
+    letter-spacing: -0.06em;
+    line-height: 1.02;
+    max-inline-size: 17ch;
+  }
+
+  .showcase :global(.tagline) {
+    max-inline-size: 43ch;
+    font-size: 1.125rem;
+    letter-spacing: -0.015em;
+    color: var(--docs-muted);
+    text-wrap: pretty;
+  }
+
+  .showcase :global(.actions) {
+    justify-content: start;
+    gap: 0.5rem clamp(0.875rem, 5vw, 1.75rem);
+  }
+
+  @media (width < 22rem) {
+    .showcase :global(.actions .primary) {
+      padding-inline: 0.625rem;
+      gap: 0.125rem;
+    }
+  }
+</style>

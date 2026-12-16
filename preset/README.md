@@ -35,6 +35,10 @@ Pages use a 43rem reading column. For a table or demo, add `class="docs-wide"` t
 
 Code and small section labels (`.docs-label`) use the bundled OpenMono font under the [SIL Open Font License](src/fonts/OFL.txt).
 
+Studio sites can opt into `components.SiteTitle: '@peterszarvas94/docs/StudioTitle.astro'`. For an editor homepage, override `Hero` and put the live editor inside `EditorHero` from `@peterszarvas94/docs/EditorHero.astro`. It lays out the Starlight hero and editor together, keeping the mobile menu.
+
+For a subpath, set `BASE_PATH=/manual` at build time. Import `{ base, docsLinks }` from `@peterszarvas94/docs/paths` in the Astro config, set `base: base || '/'`, and add `docsLinks` to Sätteri’s `mdastPlugins`. Prefix hand-written links in components with `import.meta.env.BASE_URL` as well.
+
 ## Show a working example
 
 In an MDX page, import checked-in source with Vite’s `?raw` suffix. Paths are relative to the importing file:
