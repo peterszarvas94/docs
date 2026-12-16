@@ -31,7 +31,13 @@ Set the accent in the site’s stylesheet. Choose colors that contrast with the 
 }
 ```
 
-Pages use a 46rem reading column. For a table or demo, add `class="docs-wide"` to a wrapper in MDX or pass `wide` to `LiveExample` to expand the page to 60rem. Set `tableOfContents: false` in frontmatter to free the right column.
+Pages use a 43rem reading column. For a table or demo, add `class="docs-wide"` to a wrapper in MDX or pass `wide` to `LiveExample` to expand the page to 60rem. Set `tableOfContents: false` in frontmatter to free the right column.
+
+Code and small section labels (`.docs-label`) use the bundled OpenMono font under the [SIL Open Font License](src/fonts/OFL.txt).
+
+Studio sites can opt into `components.SiteTitle: '@peterszarvas94/docs/StudioTitle.astro'`. For an editor homepage, override `Hero` and put the live editor inside `EditorHero` from `@peterszarvas94/docs/EditorHero.astro`. It lays out the Starlight hero and editor together, keeping the mobile menu.
+
+For a subpath, set `BASE_PATH=/manual` at build time. Import `{ base, docsLinks }` from `@peterszarvas94/docs/paths` in the Astro config, set `base: base || '/'`, and add `docsLinks` to Sätteri’s `mdastPlugins`. Prefix hand-written links in components with `import.meta.env.BASE_URL` as well.
 
 ## Show a working example
 
